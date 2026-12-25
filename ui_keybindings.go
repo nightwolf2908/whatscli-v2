@@ -469,6 +469,11 @@ func EnterCommand(key tcell.Key) {
 				ctx.TextInput.SetText("")
 				return
 			}
+			if cm == "delete-chat" {
+				ctx.TextInput.SetText("")
+				confirmDeleteChat() // sends the command once confirmed
+				return
+			}
 			if cm == "select" && len(params) == 1 {
 				ctx.CurrentReceiver = chatForID(params[0])
 				ctx.TextView.SetTitle(ctx.CurrentReceiver.Name)

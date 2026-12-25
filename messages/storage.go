@@ -347,6 +347,30 @@ func (md *MessageDatabase) DeleteMessage(chatID, id string) (bool, error) {
 	return n > 0, nil
 }
 
+// DeleteChat removes a chat's messages up to and including the time upTo, and
+// its conversation row when no message is left, in one transaction.
+func (md *MessageDatabase) DeleteChat(chatID string, upTo int64) error {
+	if md.db == nil {
+		return fmt.Errorf("database not initialized")
+	}
+	tx, err := md.db.Begin()
+	if err != nil {
+		return fmt.Errorf("begin chat delete: %w", err)
+	}
+	defer tx.Rollback()
+	if _, err := tx.Exec(`DELETE FROM messages WHERE chat_id = ? AND timestamp <= ?`, chatID, upTo); err != nil {
+		return fmt.Errorf("delete chat messages: %w", err)
+	}
+	if _, err := tx.Exec(`DELETE FROM conversations WHERE jid = ?
+		AND NOT EXISTS (SELECT 1 FROM messages WHERE chat_id = ?)`, chatID, chatID); err != nil {
+		return fmt.Errorf("delete conversation: %w", err)
+	}
+	if err := tx.Commit(); err != nil {
+		return fmt.Errorf("commit chat delete: %w", err)
+	}
+	return nil
+}
+
 // SetLocalPath records where a message's media was saved, so a later download
 // can reuse the file. Scoped by chat like MarkMessageRevoked, and a revoked
 // message is never given a path. Returns true when a row was updated.

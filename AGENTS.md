@@ -2,7 +2,7 @@
 
 > Canonical instructions for every AI agent working in this repository (Claude Code, Gemini, Cursor, Copilot, Codex). `CLAUDE.md`, `GEMINI.md` and `.cursorrules` point here. Change rules here only.
 >
-> _Last updated: 2026-12-20T00:23:04+00:00 (attachment picker)_
+> _Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
 
 ## 1. Project
 
@@ -96,6 +96,7 @@ qrcode/       ANSI QR rendering (qrcode.go)
 | `display_names.go` | Sender name at display time: saved contact name, else `+<phone>`, else `~PushName`, else the LID; never changes `ContactId` |
 | `chat_view.go` | Paging of the open chat: `viewAnchor` (under `sm.mu`), page sizes, anchor lowered when older messages arrive |
 | `delete_for_me.go` | "Delete for me" from your other devices (`events.DeleteForMe`): removes the stored row and moves the chat preview |
+| `delete_chat.go` | `/delete-chat`: app-state request first, local rows removed only after it is accepted; newer messages kept; groups must be left first |
 | `partfiles.go` | Startup sweep of leftover `.whatscli-<digits>.part` download temp files |
 | `revoke_incoming.go` | Authorisation of incoming revokes |
 | `pathcheck.go` | `ResolveFileWithin`: symlink-aware directory containment |
@@ -140,6 +141,8 @@ To add a command:
 Message commands (`download`, `open`, `show`, `url`, `revoke`) take a message ID as the only parameter; the UI sends the highlighted message ID. The `info` key sends `info` without an ID and prints chat or group info.
 
 The configured paste key stages Linux clipboard images in memory for the selected chat. Enter confirms the upload and Esc discards the image. See `clipboard_image.go`. The Attach button and the `attach_file` shortcut open `ui_attach.go`. Confirmed file uploads use the displayed chat ID and run outside the command loop.
+
+`/delete-chat` is caught in `EnterCommand` and opens a confirmation (`ui_delete_chat.go`); only the confirmation sends the `delete-chat` command with the open chat ID. Never send that command without asking the user.
 
 ## 8. Storage
 

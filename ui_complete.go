@@ -34,6 +34,7 @@ var commandHints = []commandHint{
 	{"colorlist", "", "Show colour names"},
 	{"connect", "", "(Re)connect"},
 	{"create", "<nums> <subject>", "Create group"},
+	{"delete-chat", "", "Delete the open chat on your devices"},
 	{"demote", "<userid>", "Remove admin"},
 	{"disconnect", "", "Disconnect"},
 	{"download", "<msg-id>", "Download media"},

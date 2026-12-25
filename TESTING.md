@@ -2,7 +2,7 @@
 
 How WhatsCLI is tested, and the live-account checklist that gates every release. The checklist is ROADMAP row 15 (Recurring).
 
-_Last updated: 2026-12-20T00:23:04+00:00 (attachment picker)_
+_Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
 
 ## 1. Commands
 
@@ -40,6 +40,8 @@ Last verified 2026-10-31 at `v1.6.2` (`ad7df87`): build, vet and `go test -race 
 | `messages/empty_chats_test.go` | 2 | Empty contact chats skipped and removed |
 | `messages/contact_import_test.go` | 3 | `@lid` contact import, no new chat for a mapped LID, bare LID never renames |
 | `messages/delete_for_me_test.go` | 6 | Delete for me: row removed, preview and redraw, other chat, last message, LID chat, wrong chat ignored |
+| `messages/delete_chat_test.go` | 6 | Delete chat: only that chat removed, request before local delete, send failure keeps it, newer message kept, group membership, refusals |
+| `ui_delete_chat_test.go` | 1 | Confirmation: Enter alone and Esc cancel, Delete sends the open chat ID and closes the chat |
 | `messages/chat_view_test.go` | 7 | Newest page on open, `/more` paging and "all shown", new and history-synced messages visible |
 | `messages/store_upsert_test.go` | 6 | `StoreResult`, media fill only when empty, revoked row untouched, redraw only on change, redelivered live message |
 | `messages/local_path_test.go` | 4 | `local_path` migration, scoping and clearing on revoke, repeat download reuse and fallback |
@@ -125,6 +127,7 @@ Run before every tagged release (ROADMAP row 15). Runs so far are recorded in Ta
 | 35 | Edited message | Send a message to "Message yourself" from the phone, then edit it on the phone | WhatsCLI shows the new text followed by `(edited)` |
 | 36 | Clipboard image (Linux) | In Message yourself, type a draft, copy a screenshot, press Ctrl+v then Esc. Paste again and press Enter. Repeat on Wayland and X11. | Esc discards the attachment. Enter sends one image to the selected chat. Both preserve the text draft. |
 | 37 | Attach a local file | In Message yourself, type a draft. Click Attach and filter for a PDF. Select it and cancel. Repeat with Ctrl+o and confirm. Try a JPEG from a subfolder. | The picker shows the filename and recipient. Cancel preserves the draft. The PDF arrives as a document and the JPEG as a photo. |
+| 38 | Delete a chat | With a test contact: open the chat, enter `/delete-chat`, press Enter (Cancel), then repeat and choose Delete. Repeat in a group before and after `/leave`, and in a chat the phone addresses by LID if you have one. Restart WhatsCLI | Cancel changes nothing. Delete removes the chat here and on the phone, and it stays gone after the restart. The group is refused until you leave it |
 
 **Table T3: Run record (copy one row per run)**
 

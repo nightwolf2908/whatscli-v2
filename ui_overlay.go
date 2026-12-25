@@ -27,7 +27,7 @@ const helpKey = "Ctrl+g"
 // overlay state; UI goroutine only.
 var (
 	pages        *tview.Pages
-	overlayName  string // "" or "help"
+	overlayName  string // "" when no window is open
 	overlayView  *tview.TextView
 	overlayFocus tview.Primitive // focus to restore on close
 )
@@ -157,7 +157,7 @@ func closeOverlay() {
 
 // globalKeys handles F1 and the overlay's own keys before the key map.
 func globalKeys(ev *tcell.EventKey) *tcell.EventKey {
-	if overlayName == "attach" {
+	if overlayName == "attach" || overlayName == deleteChatOverlay {
 		if ev.Key() == tcell.KeyEsc {
 			closeOverlay()
 			return nil

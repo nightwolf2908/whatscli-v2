@@ -18,7 +18,7 @@
   Read and send WhatsApp messages from a terminal, with no browser. Connects as a linked device through <a href="https://github.com/tulir/whatsmeow">whatsmeow</a> and draws its interface with <a href="https://github.com/rivo/tview">tview</a>.
 </p>
 
-_Last updated: 2026-12-20T00:23:04+00:00 (attachment picker)_
+_Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
 
 ---
 
@@ -71,6 +71,7 @@ WhatsCLI links to your WhatsApp account the same way WhatsApp Web does (QR scan,
 | Safety on media | Only images, video, audio, PDF and plain text are opened automatically; other types are saved and the path is printed. Sender file names are sanitised and confined to the download folder |
 | Delete for everyone | `r` or `/revoke` on your own messages; deletions from your phone, a contact or a group admin update the local copy (checked, see [Security](#security)) |
 | Delete for me | "Delete for me" done on your phone while WhatsCLI is linked removes the message here too and updates the chat preview |
+| Delete a chat | `/delete-chat` deletes the open chat here, on your phone and on your other linked devices, after a confirmation. Leave a group before deleting its chat |
 | History | A chat opens with its newest 200 messages; `/more` shows 200 older ones from local storage; `/backlog` asks your phone for older messages of the open chat |
 | Search | `/search` over messages, `/search-contact` over contacts |
 | Groups | Create, rename, leave, add, remove, promote, demote, sync metadata |
@@ -353,6 +354,7 @@ Commands use the configurable prefix (default `/`). The `<msg-id>` commands are 
 | `/backlog` | Request older messages from the phone |
 | `/read` | Mark the chat as read |
 | `/info` | Show chat or group info |
+| `/delete-chat` | Delete the open chat on all your devices, after a confirmation; other people keep their copy. Files already downloaded stay on disk |
 | `/download <msg-id>` | Save an attachment to `download_path` |
 | `/open <msg-id>` | Save to `preview_path` and open (allowlisted types only) |
 | `/show <msg-id>` | Save and render an image |
@@ -429,7 +431,7 @@ whatscli/
 ├── ui_*_test.go
 ├── messages/                        # business logic (no TUI dependency)
 │   ├── session_manager.go, connection.go, event_handler.go, history_sync.go, chat_state.go
-│   ├── chat_view.go, delete_for_me.go, lid_merge.go, partfiles.go
+│   ├── chat_view.go, delete_chat.go, delete_for_me.go, lid_merge.go, partfiles.go
 │   ├── storage.go, priority_queue.go, messages.go, mock_ui_handler.go
 │   ├── media.go, jid_norm.go, revoke_incoming.go, pathcheck.go
 │   ├── cmd_registry.go and cmd_basic, cmd_connection, cmd_chat, cmd_group, cmd_media,

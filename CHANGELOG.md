@@ -2,11 +2,13 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are git tags (`vX.Y.Z`).
 
-_Last updated: 2026-12-20T00:23:04+00:00 (attachment picker)_
+_Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
 
 ## [Unreleased]
 
 ### Added
+
+- Delete a chat: `/delete-chat` deletes the open chat here, on your phone and on your other linked devices, after a confirmation. Nothing is removed locally if WhatsApp does not accept the request. A group must be left first.
 
 - Choose a file with the Attach button or `Ctrl+o`. Filter by name and confirm the recipient before sending.
 

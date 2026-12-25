@@ -40,6 +40,7 @@ func init() {
 		"select":      cmdSelect,
 		"backlog":     cmdBacklog,
 		"sync-groups": cmdSyncGroups,
+		"delete-chat": cmdDeleteChat, // delete_chat.go
 
 		// Group commands (cmd_group.go)
 		"create":      cmdCreate,
