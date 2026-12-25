@@ -2,7 +2,7 @@
 
 How Cotorra is tested, and the live-account checklist that gates every release. The checklist is ROADMAP row 15 (Recurring).
 
-_Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
+_Last updated: 2026-12-25T16:10:20+00:00 (CI skips README-only changes)_
 
 ## 1. Commands
 
@@ -20,7 +20,7 @@ Last verified 2026-10-31 at `v1.6.2` (`ad7df87`): build, vet and `go test -race 
 
 ## 2. CI
 
-`.github/workflows/ci.yml` runs on push and pull request to `master`: matrix Go 1.26 and 1.27 on `ubuntu-latest` with `GOTOOLCHAIN=local`, so each leg runs the Go it names (a `go version` step fails the leg otherwise). Steps: install gcc, SPDX header check (`.github/scripts/check-spdx.sh`), `go mod download`, `go mod verify`, `go vet ./...`, `go build -v ./...`, `go test -v -race -count=1 ./...`. Every action is pinned to a commit SHA; Dependabot proposes updates weekly. Releases are a separate workflow (`release.yml`) and do not run tests.
+`.github/workflows/ci.yml` runs on push and pull request to `master`, except when `README.md` is the only file changed: matrix Go 1.26 and 1.27 on `ubuntu-latest` with `GOTOOLCHAIN=local`, so each leg runs the Go it names (a `go version` step fails the leg otherwise). Steps: install gcc, SPDX header check (`.github/scripts/check-spdx.sh`), `go mod download`, `go mod verify`, `go vet ./...`, `go build -v ./...`, `go test -v -race -count=1 ./...`. Every action is pinned to a commit SHA; Dependabot proposes updates weekly. Releases are a separate workflow (`release.yml`) and do not run tests.
 
 ## 3. Test layout
 
