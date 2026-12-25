@@ -1,18 +1,19 @@
-# AGENTS.md: WhatsCLI agent contract
+# AGENTS.md: Cotorra agent contract
 
 > Canonical instructions for every AI agent working in this repository (Claude Code, Gemini, Cursor, Copilot, Codex). `CLAUDE.md`, `GEMINI.md` and `.cursorrules` point here. Change rules here only.
 >
-> _Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
+> _Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
 
 ## 1. Project
 
-**WhatsCLI** is a terminal WhatsApp client in Go, built on [whatsmeow](https://github.com/tulir/whatsmeow) (multi-device protocol) and [tview](https://github.com/rivo/tview) (TUI). This repository (`github.com/PalWorks/whatscli`) is an independent fork of `normen/whatscli`. Never merge upstream wholesale; port fixes selectively (see DECISIONS.md D1).
+**Cotorra** is a terminal WhatsApp client in Go, built on [whatsmeow](https://github.com/tulir/whatsmeow) (multi-device protocol) and [tview](https://github.com/rivo/tview) (TUI). This repository (`github.com/nightwolf2908/cotorra`) is an independent project based on `PalWorks/whatscli` v1.6.6, itself a fork of `normen/whatscli`. Never merge either upstream wholesale; port fixes selectively.
 
-- Module path: `github.com/PalWorks/whatscli`
+- Module path: `github.com/nightwolf2908/cotorra`
+- The config folder stays `~/.config/whatscli`, and download temp files stay `.whatscli-<digits>.part`, so existing sessions and databases keep working. Do not rename them without a migration.
 - Go directive `1.26.0`, `toolchain go1.27.3` (whatsmeow requires 1.26.0). An older system Go auto-downloads the toolchain.
 - CGO is required (SQLite via `go-sqlite3`). Linux: `apt install gcc`.
 - Version string: `make build`, `make install` and the release workflow set `VERSION` in `main.go` with `-X main.VERSION=...`. When it is empty, `appVersion()` (`version.go`) uses the module version recorded by `go install`, else `dev`.
-- Licence: dual, AGPL-3.0-only (`LICENSE`) plus paid commercial (`LICENSE-COMMERCIAL.md`). Every Go file starts with an SPDX line (`qrcode/qrcode.go` stays BSD-3-Clause); `.github/scripts/check-spdx.sh` enforces it in CI.
+- Licence: AGPL-3.0-only (`LICENSE`). The code includes work by PalWorks and normen, so it cannot be relicensed; keep the credits in README.md. Every Go file starts with an SPDX line (`qrcode/qrcode.go` stays BSD-3-Clause); `.github/scripts/check-spdx.sh` enforces it in CI.
 
 ## 2. Where to read what
 
@@ -34,14 +35,14 @@
 ## 3. Commands
 
 ```bash
-make build       # go build with version injected, output ./whatscli
+make build       # go build with version injected, output ./cotorra
 make test        # go test -race ./...
 make vet         # go vet ./...
 make lint        # alias of vet
 make run         # go run .
 make install     # go install with version injected
 make release     # prints how to tag; releases are built by CI
-whatscli --debug # verbose WhatsApp protocol logging
+cotorra --debug  # verbose WhatsApp protocol logging
 ```
 
 `go build ./...`, `go vet ./...` and `go test -race -count=1 ./...` must pass before any change is called done.

@@ -2,9 +2,14 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are git tags (`vX.Y.Z`).
 
-_Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
+_Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
 
 ## [Unreleased]
+
+### Changed
+
+- The project is now **Cotorra**, an independent project based on `PalWorks/whatscli` v1.6.6. The command is `cotorra` and the module path is `github.com/nightwolf2908/cotorra`. The config folder is still `~/.config/whatscli`, so an existing session and its history keep working.
+- The licence is AGPL-3.0-only. The commercial licence offered by PalWorks does not apply to this project and `LICENSE-COMMERCIAL.md` is removed.
 
 ### Added
 

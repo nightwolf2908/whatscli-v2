@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/PalWorks/whatscli/messages"
+	"github.com/nightwolf2908/cotorra/messages"
 )
 
 func TestScrollPanelThumb(t *testing.T) {

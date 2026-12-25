@@ -1,4 +1,4 @@
-module github.com/PalWorks/whatscli
+module github.com/nightwolf2908/cotorra
 
 go 1.26.0
 

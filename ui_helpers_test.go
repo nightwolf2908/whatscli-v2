@@ -5,7 +5,7 @@ package main
 import (
 	"testing"
 
-	"github.com/PalWorks/whatscli/messages"
+	"github.com/nightwolf2908/cotorra/messages"
 )
 
 func TestChatForID(t *testing.T) {

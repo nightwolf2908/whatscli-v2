@@ -1,21 +1,21 @@
-# Contributing to WhatsCLI
+# Contributing to Cotorra
 
 Thanks for helping. Read [AGENTS.md](AGENTS.md) (rules, concurrency, security-sensitive code) and [ARCHITECTURE.md](ARCHITECTURE.md) first; they apply to people and AI agents alike.
 
-_Last updated: 2026-10-31T17:32:09+00:00 (new commands go in commandHints)_
+_Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
 
 ## Licensing of contributions
 
 New Go files start with `// SPDX-License-Identifier: AGPL-3.0-only` followed by a blank line; CI checks this.
 
-WhatsCLI is dual licensed under AGPL-3.0-only and a paid commercial license ([LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)). By opening a pull request you agree that PalWorks may distribute your contribution under both licenses. Questions: support@palworks.ai.
+Cotorra is licensed under AGPL-3.0-only ([LICENSE](LICENSE)). Contributions are accepted under the same licence.
 
 ## Workflow
 
-- **Branches:** `master` is the integration branch; CI runs on pushes and pull requests to it. Work on `feature/<name>`, `fix/<name>` or `chore/<name>` and open a pull request against `PalWorks/whatscli`.
+- **Branches:** `master` is the integration branch; CI runs on pushes and pull requests to it. Work on `feature/<name>`, `fix/<name>` or `chore/<name>` and open a pull request against `nightwolf2908/cotorra`.
 - **Commits:** conventional prefixes (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`, `style:`), one concern per commit.
 - **Before opening a pull request:** `go build ./...`, `go vet ./...`, `go test -race -count=1 ./...` pass; `gofmt` run on files you touched; docs updated (below).
-- **Upstream fixes:** this is an independent fork. Port fixes from `normen/whatscli` selectively and name the upstream commit in your message.
+- **Upstream fixes:** this is an independent project. Port fixes from `PalWorks/whatscli` or `normen/whatscli` selectively and name the upstream commit in your message.
 - **Releases** are maintainer-only: a `v*` tag runs `.github/workflows/release.yml` (README, "Deployment and Releases").
 
 ## Review checklist
@@ -41,6 +41,7 @@ Commands live in `messages/cmd_*.go` and are dispatched through the `commandRegi
 | `cmd_basic.go` | `/help`, `/quit`, `/colorlist`, `/more`, `/info`, `/read` |
 | `cmd_connection.go` | `/login` (`/connect`), `/disconnect`, `/logout`, `/reset` |
 | `cmd_chat.go` | `/send`, `/select`, `/backlog`, `/sync-groups` |
+| `delete_chat.go` | `/delete-chat` |
 | `cmd_group.go` | `/create`, `/subject`, `/leave`, `/add`, `/remove`, `/admin`, `/removeadmin` |
 | `cmd_media.go` | `/upload`, `/sendimage`, `/sendvideo`, `/sendaudio` |
 | `cmd_message.go` | `/download`, `/open`, `/show`, `/url`, `/revoke` |

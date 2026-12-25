@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/PalWorks/whatscli/config"
 	"github.com/gen2brain/beeep"
 	_ "github.com/mattn/go-sqlite3" // SQLite driver
+	"github.com/nightwolf2908/cotorra/config"
 
 	"go.mau.fi/whatsmeow"
 	waProto "go.mau.fi/whatsmeow/binary/proto"

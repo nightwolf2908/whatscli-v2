@@ -1,4 +1,4 @@
-# Roadmap & Backlog: WhatsCLI
+# Roadmap & Backlog: Cotorra
 
 > **The single source of truth for forward-looking work.** Anything not shipped lives here. If an item needs more than a paragraph, it has a subsection in §8 or a file linked from §6. Shipped history is in [CHANGELOG.md](CHANGELOG.md), system design in [ARCHITECTURE.md](ARCHITECTURE.md), the verification procedure in [TESTING.md](TESTING.md).
 >
@@ -6,7 +6,7 @@
 >
 > Timestamps are ISO 8601 to the second, with the offset. "Raised" dates for rows 1 to 25 are 2026-10-31, the date of the independent review (REVIEW-3, an agent report that is not stored in the repository) and of the residual-risk notes written with the fixes; git has no earlier commit for them.
 >
-> _Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
+> _Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
 
 ## 0. North star: every open item, one row each
 
@@ -22,7 +22,7 @@ Grouped by state (Open, Decision, Waiting, Blocked, Deferred, Recurring), then b
 | 19 | §3.2 | P3 | **Deferred** | S | L | 2026-10-31 | R4: a revoke that arrives before its target (offline queue order) is ignored, so the message stays visible. | Remember pending revokes briefly. Accepted for now. |
 | 20 | §3.2 | P3 | **Deferred** | S | L | 2026-10-31 | R5: the open allowlist judges only the extension; a PDF or image viewer exploit is still possible, as in any client. | Also check that media kind matches the extension. Small gain; accepted. |
 | 22 | §3.2 | P3 | **Deferred** | M | L | 2026-10-31 | A spoofed or mistaken revoke overwrites text and media data, which cannot be recovered (review option C). | Add a `revoked` flag column and keep the original data; needs another migration. Authorisation (D14) already closes the spoof. |
-| 35 | §3.3 | P3 | **Deferred** | S | L | 2026-10-31 | A "Delete for me" made on the phone while WhatsCLI was unlinked is not applied after relinking, because whatsmeow suppresses app-state events during a full sync. | Set `EmitAppStateEventsOnFullSync` and handle the replayed mark-read, pin and archive events too; only if users report ghost messages. |
+| 35 | §3.3 | P3 | **Deferred** | S | L | 2026-10-31 | A "Delete for me" made on the phone while Cotorra was unlinked is not applied after relinking, because whatsmeow suppresses app-state events during a full sync. | Set `EmitAppStateEventsOnFullSync` and handle the replayed mark-read, pin and archive events too; only if users report ghost messages. |
 | 15 | §3.6 | P1 | **Recurring** | M | H | 2026-10-31 | No automated test talks to WhatsApp, so media, revoke, backlog, `@lid`, show and QR behaviour is verified only by unit tests with fakes. Last full run: 2026-10-31 on `ddbb7f9`, 12 steps passed, 5 bugs fixed, 8 skipped; smoke run on `v1.5.0-rc1` 2026-10-31 passed; live run on the `v1.6.0-rc1` candidate 2026-10-31 passed for the steps it covered (1, 2 and the v1.6.0 checks, now steps 22 to 26; TESTING Table T3). | Run the full live-account checklist in [TESTING.md](TESTING.md) on a non-production number before every tagged release. [§8.15](#815-live-account-checklist-as-a-release-gate) |
 
 **Reading the narrow columns.** Bucket is the §3 area: 3.1 Release and CI, 3.2 Security hardening, 3.3 Chat and message behaviour, 3.4 UI, 3.5 Docs and repository hygiene, 3.6 Verification. Size: T trivial, S small, M medium, L large, ? unknown. Impact: H high, M medium, L low. A long-form note for a row is in §8, linked from the end of its solution cell.
@@ -216,8 +216,8 @@ Rows 14, 15. No test talks to WhatsApp; this area exists to keep that gap visibl
 
 | Item | Why |
 |---|---|
-| Merging upstream wholesale | Independent fork (D1); port fixes selectively |
-| Revoking other people's messages as a group admin from WhatsCLI | Needs an admin check and sender JID handling under LID; own messages only (D11) |
+| Merging upstream wholesale | Independent project; port fixes selectively |
+| Revoking other people's messages as a group admin from Cotorra | Needs an admin check and sender JID handling under LID; own messages only (D11) |
 | Local check of the revoke time window | The server decides and its error is shown; the exact window is [Unverified] |
 | Opening Office files, HTML, SVG or archives from `open` | They can run macros or scripts (D15); users open them by hand |
 | Publishing to the AUR from CI | Would need an SSH key secret (D5) |
@@ -249,7 +249,7 @@ Accepted limitations of rows closed in v1.6.0 (detail in CHANGELOG [1.6.0]):
 - **Row 9.** One `local_path` is kept per message, so alternating `download` and `open` with different download and preview folders can still create a second copy.
 - **Row 11.** The startup sweep has no age threshold; a second instance started during a download would remove the first one's temp file. Add a threshold if anyone runs two instances.
 - **Row 25.** Only groups create new chats from the contact list; an `@lid` contact with no name is skipped so a bare LID number never replaces a real name.
-- **Row 32.** Deletes made while WhatsCLI was unlinked are not applied (row 35).
+- **Row 32.** Deletes made while Cotorra was unlinked are not applied (row 35).
 
 ## 8. Open rows in full
 

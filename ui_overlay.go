@@ -12,8 +12,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/PalWorks/whatscli/config"
 	"github.com/gdamore/tcell/v2"
+	"github.com/nightwolf2908/cotorra/config"
 	"github.com/rivo/tview"
 )
 
@@ -88,7 +88,7 @@ func helpText(km *config.Keymap, prefix string) string {
 // welcomeText is the start screen of the message pane: the essentials only.
 func welcomeText(km *config.Keymap, prefix string) string {
 	var b strings.Builder
-	b.WriteString("\n[::b]Welcome to WhatsCLI " + appVersion() + "[::-]\n")
+	b.WriteString("\n[::b]Welcome to Cotorra " + appVersion() + "[::-]\n")
 	b.WriteString("[::d]Pick a chat on the left, or:[::-]\n\n")
 	for _, l := range [][2]string{
 		{km.FindChat, "Find a chat by name"},
@@ -210,7 +210,7 @@ func statusText(connected bool) string {
 	if connected {
 		state = "[" + config.Config.Colors.Positive + "]online[-]"
 	}
-	return "[::b] WhatsCLI " + appVersion() + "[::-]  " + state
+	return "[::b] Cotorra " + appVersion() + "[::-]  " + state
 }
 
 // hintText is the right part of the top bar: the main keys.

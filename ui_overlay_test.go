@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/PalWorks/whatscli/config"
+	"github.com/nightwolf2908/cotorra/config"
 )
 
 func TestHelpTextListsEveryCommandAndKey(t *testing.T) {
@@ -29,7 +29,7 @@ func TestWelcomeTextIsShort(t *testing.T) {
 	if n := strings.Count(got, "\n"); n > 11 {
 		t.Errorf("welcome card has %d lines; keep it to the essentials", n)
 	}
-	for _, want := range []string{"Welcome to WhatsCLI", config.Config.Keymap.FindChat, helpKey, "/help"} {
+	for _, want := range []string{"Welcome to Cotorra", config.Config.Keymap.FindChat, helpKey, "/help"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("welcome lacks %q", want)
 		}

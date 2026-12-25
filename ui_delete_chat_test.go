@@ -5,8 +5,8 @@ package main
 import (
 	"testing"
 
-	"github.com/PalWorks/whatscli/messages"
 	"github.com/gdamore/tcell/v2"
+	"github.com/nightwolf2908/cotorra/messages"
 	"github.com/rivo/tview"
 )
 

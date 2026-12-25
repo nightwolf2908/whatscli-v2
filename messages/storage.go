@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/PalWorks/whatscli/config"
 	_ "github.com/mattn/go-sqlite3"
+	"github.com/nightwolf2908/cotorra/config"
 )
 
 // MessageDatabase stores messages and contact data in SQLite

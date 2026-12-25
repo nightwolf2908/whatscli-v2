@@ -27,15 +27,15 @@ jobs:
           - runs_on: ubuntu-latest
             goos: linux
             goarch: amd64
-            binary: whatscli
+            binary: cotorra
           - runs_on: ubuntu-24.04-arm
             goos: linux
             goarch: arm64
-            binary: whatscli
+            binary: cotorra
           - runs_on: windows-latest
             goos: windows
             goarch: amd64
-            binary: whatscli.exe
+            binary: cotorra.exe
     steps:
       - name: Validate tag
         shell: bash
@@ -90,11 +90,11 @@ jobs:
         run: |
           mkdir -p release-assets
           for d in linux-amd64 linux-arm64; do
-            chmod +x "bin/bin-$d/whatscli"
-            tar -C "bin/bin-$d" -czf "release-assets/whatscli-${RELEASE_TAG}-$d.tar.gz" whatscli
+            chmod +x "bin/bin-$d/cotorra"
+            tar -C "bin/bin-$d" -czf "release-assets/cotorra-${RELEASE_TAG}-$d.tar.gz" cotorra
           done
-          (cd bin/bin-windows-amd64 && zip -q "../../release-assets/whatscli-${RELEASE_TAG}-windows-amd64.zip" whatscli.exe)
-          (cd release-assets && sha256sum * > "whatscli-${RELEASE_TAG}-checksums.txt" && cat "whatscli-${RELEASE_TAG}-checksums.txt")
+          (cd bin/bin-windows-amd64 && zip -q "../../release-assets/cotorra-${RELEASE_TAG}-windows-amd64.zip" cotorra.exe)
+          (cd release-assets && sha256sum * > "cotorra-${RELEASE_TAG}-checksums.txt" && cat "cotorra-${RELEASE_TAG}-checksums.txt")
 
       - name: Generate AUR PKGBUILDs (artifact only, not published)
         env:

@@ -1,8 +1,8 @@
 # SKILLS.md: Development Patterns & Technical Reference
 
-> This document describes the key development patterns, conventions, and technical skills required to effectively contribute to WhatsCLI. It serves as a deep-dive companion to `CONTRIBUTING.md`. Rules live in [AGENTS.md](AGENTS.md); design in [ARCHITECTURE.md](ARCHITECTURE.md).
+> This document describes the key development patterns, conventions, and technical skills required to effectively contribute to Cotorra. It serves as a deep-dive companion to `CONTRIBUTING.md`. Rules live in [AGENTS.md](AGENTS.md); design in [ARCHITECTURE.md](ARCHITECTURE.md).
 >
-> _Last updated: 2026-10-31T15:51:30+00:00 (v1.6.0 audit: interface listing, schema, storage methods, event list, mock fields, root context)_
+> _Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
 
 ## Required Skills
 
@@ -21,7 +21,7 @@
 
 ## Pattern 1: Command Registry
 
-WhatsCLI uses a centralized **command registry** pattern rather than a monolithic switch statement.
+Cotorra uses a centralized **command registry** pattern rather than a monolithic switch statement.
 
 ### How It Works
 

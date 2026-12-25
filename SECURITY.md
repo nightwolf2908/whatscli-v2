@@ -1,12 +1,12 @@
 # Security
 
-Threat notes, controls and reporting for WhatsCLI. Rationale for each control is in the maintainers' private decision log (D9, D14, D15, D17); open hardening work is in [ROADMAP.md](ROADMAP.md) §3.2.
+Threat notes, controls and reporting for Cotorra. Rationale for each control is in the maintainers' private decision log (D9, D14, D15, D17); open hardening work is in [ROADMAP.md](ROADMAP.md) §3.2.
 
-_Last updated: 2026-10-31T18:03:42+00:00 (edit authorisation row)_
+_Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
 
 ## 1. What is trusted and what is not
 
-WhatsCLI is a linked device of one WhatsApp account. Everything that arrives from other people is untrusted: message text, file names, mime types, media, URLs and protocol messages such as revokes. End-to-end encryption protects content in transit; it does not validate what a sender claims inside a message.
+Cotorra is a linked device of one WhatsApp account. Everything that arrives from other people is untrusted: message text, file names, mime types, media, URLs and protocol messages such as revokes. End-to-end encryption protects content in transit; it does not validate what a sender claims inside a message.
 
 **Table SE1: Threats and controls**
 
@@ -31,16 +31,16 @@ WhatsCLI is a linked device of one WhatsApp account. Everything that arrives fro
 - A revoke that arrives before its target is ignored (row 19). A revoke overwrites the stored text and media data and cannot be undone (row 22).
 - `show` runs the external viewer named in `show_command` with the file path. The command comes from the user's own config, not from senders.
 - Actions are pinned to commit SHAs; a Dependabot pull request that changes a SHA needs the same review as any other change to the workflows.
-- The startup sweep has no age threshold: a second WhatsCLI instance started during a download would remove the first one's temp file (accepted).
+- The startup sweep has no age threshold: a second Cotorra instance started during a download would remove the first one's temp file (accepted).
 - `contact_id` is stored in the form received; do not treat it as a stable identity across phone-number and LID forms (row 21).
 
 ## 3. Secrets and local data
 
-- The repository holds no API keys, tokens or secrets. WhatsCLI has no backend of its own and calls no third-party API. Before every release, scan the repository and built binaries for key patterns (`AIza`, `sk-`, `ghp_`, `xox`, `eyJ`, `BEGIN PRIVATE KEY`, webhook URLs). Binaries are built with `-trimpath -ldflags "-s -w"`; no source maps or databases are shipped. Known false positive (checked 2026-10-31T07:03:48+00:00): one `AIza...` string in every binary comes from whatsmeow's WhatsApp protocol token dictionary (`binary/token/token.go`), not from this project; it is public and cannot be removed without breaking the protocol.
+- The repository holds no API keys, tokens or secrets. Cotorra has no backend of its own and calls no third-party API. Before every release, scan the repository and built binaries for key patterns (`AIza`, `sk-`, `ghp_`, `xox`, `eyJ`, `BEGIN PRIVATE KEY`, webhook URLs). Binaries are built with `-trimpath -ldflags "-s -w"`; no source maps or databases are shipped. Known false positive (checked 2026-10-31T07:03:48+00:00): one `AIza...` string in every binary comes from whatsmeow's WhatsApp protocol token dictionary (`binary/token/token.go`), not from this project; it is public and cannot be removed without breaking the protocol.
 - `~/.config/whatscli/session.db` holds the linked-device keys. Anyone who can read it can act as this linked device until it is unlinked from the phone (Settings, Linked Devices). The app does not set file permissions itself (verified: no `chmod` or restrictive mode in the code); [Unverified] the directory mode depends on the `xdg` library and your umask. Keep the directory private and out of backups and sync folders you do not control.
 - `session_meta.db` holds your message history in plain text. Same advice.
-- `whatscli --debug` writes verbose protocol logs to the terminal. [Inference] They can contain metadata about your chats; do not paste them into public issues without review.
-- Never commit `~/.config/whatscli`, `*.db`, `session.gob`, screenshots of chats, or `.env` files. `.gitignore` covers the binaries (`whatscli`, `whatscli.exe`), `dist/`, `release-assets/`, `aur-out/`, `.DS_Store` and the maintainers' local decision log only; add entries if you create other local files.
+- `cotorra --debug` writes verbose protocol logs to the terminal. [Inference] They can contain metadata about your chats; do not paste them into public issues without review.
+- Never commit `~/.config/whatscli`, `*.db`, `session.gob`, screenshots of chats, or `.env` files. `.gitignore` covers the binaries (`cotorra`, `cotorra.exe`), `dist/`, `release-assets/`, `aur-out/`, `.DS_Store` and the maintainers' local decision log only; add entries if you create other local files.
 - The dev machine's session was never used by automated work; live checks use a non-production number (TESTING.md).
 
 ## 4. Authentication
@@ -51,8 +51,7 @@ WhatsApp login is a QR scan from the phone (linked device). There are no passwor
 
 Do not post exploit details in a public issue.
 
-1. Preferred: GitHub private vulnerability reporting on `PalWorks/whatscli` (Security tab, Report a vulnerability). Enabled 2026-10-30T19:50:43+00:00.
-2. Otherwise: email support@palworks.ai.
+Open an issue on `nightwolf2908/cotorra` that asks for a private contact and leave the details out of it.
 
 Include the version (`/help` shows it), the operating system, what you did, what happened, and what you expected. There is no bounty and no fixed response time; the project is maintained by one owner.
 

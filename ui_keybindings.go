@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"codeberg.org/tslocum/cbind"
-	"github.com/PalWorks/whatscli/config"
-	"github.com/PalWorks/whatscli/messages"
 	"github.com/atotto/clipboard"
 	"github.com/gdamore/tcell/v2"
+	"github.com/nightwolf2908/cotorra/config"
+	"github.com/nightwolf2908/cotorra/messages"
 )
 
 func handleFocusMessage(ev *tcell.EventKey) *tcell.EventKey {

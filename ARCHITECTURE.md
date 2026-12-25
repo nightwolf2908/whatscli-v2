@@ -1,8 +1,8 @@
 # Architecture
 
-System design of WhatsCLI as it is in the code at `v1.6.2`. Decisions and their reasons are in the maintainers' private decision log; agent rules in [AGENTS.md](AGENTS.md).
+System design of Cotorra as it is in the code at `v1.6.2`. Decisions and their reasons are in the maintainers' private decision log; agent rules in [AGENTS.md](AGENTS.md).
 
-_Last updated: 2026-12-25T15:31:15+00:00 (describes v1.6.2 plus chat deletion)_
+_Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
 
 ## 1. Components
 

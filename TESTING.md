@@ -1,8 +1,8 @@
 # Testing
 
-How WhatsCLI is tested, and the live-account checklist that gates every release. The checklist is ROADMAP row 15 (Recurring).
+How Cotorra is tested, and the live-account checklist that gates every release. The checklist is ROADMAP row 15 (Recurring).
 
-_Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
+_Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
 
 ## 1. Commands
 
@@ -98,12 +98,12 @@ Run before every tagged release (ROADMAP row 15). Runs so far are recorded in Ta
 | 6 | Send media | `/sendimage path`; then `d` on the sent message | It appears in the chat; `d` downloads it |
 | 7 | URL | Message containing a link; `u` | Browser opens the right URL |
 | 8 | Own revoke | `r` on your own message in a 1:1 chat, in a group, and in an `@lid` chat if you have one. Then `r` on someone else's message | Disappears on the phone, shows `[message revoked]` locally. Someone else's: "you can only revoke (delete for everyone) your own messages" |
-| 9 | Revoke from phone | Delete for everyone from the phone, in a chat with another person. "Message yourself" only offers "Delete for me", which is not a revoke | Line updates to `[message revoked]` in WhatsCLI |
+| 9 | Revoke from phone | Delete for everyone from the phone, in a chat with another person. "Message yourself" only offers "Delete for me", which is not a revoke | Line updates to `[message revoked]` in Cotorra |
 | 10 | Backlog | Open a chat with history, press `Ctrl+b`; type during the wait; repeat in a group and in an `@lid` chat | Within about 5 s "Loaded N additional messages", or the "none arrived yet" note and a later refresh if the phone answers; the UI stays responsive |
 | 11 | Clipboard | In a session without xclip, xsel or wl-clipboard (for example plain SSH), press `Ctrl+c` and `Ctrl+v` | A red error line, no crash |
 | 12 | QR | `/logout`, `/connect`; scan the QR in a dark and a light terminal theme | Detected quickly in both |
 | 13 | Revoke from contact | Ask a contact to delete for everyone a message in your 1:1 chat | `[message revoked]` shown |
-| 14 | Revoke from own phone | Delete for everyone one of your own messages on the phone, in a 1:1 chat and in a group | WhatsCLI updates both |
+| 14 | Revoke from own phone | Delete for everyone one of your own messages on the phone, in a 1:1 chat and in a group | Cotorra updates both |
 | 15 | Group admin revoke | As a non-admin, have a group admin delete another member's message; separately have a member delete their own message | Both update (after one group info request). [Unverified] WhatsApp may send admin revokes with the sender in LID form; the check accepts both |
 | 16 | Contact revokes your message | Not possible from official clients in a 1:1 chat | No case to test; only unit tests cover spoofing |
 | 17 | `@lid` chats | Note whether any chat JID shown by `/info` or in the DB is `@lid`. Receive a message from a contact who shows as `@lid`. Run backlog in that chat | It lands in the contact's phone-number chat with no duplicate chat; older messages arrive in the same chat. Count how many `@lid` chats exist (input for ROADMAP row 13) and whether the phone answers (row 14) |
@@ -113,9 +113,9 @@ Run before every tagged release (ROADMAP row 15). Runs so far are recorded in Ta
 | 21 | Show with symlink | Make `download_path` (for example `~/Downloads`) a symlink and `s` on an image. Keep a file in `~/Downloads2` | The image renders. `~/Downloads2` is never shown (not reachable from the UI; unit-tested) |
 | 22 | Chat paging | Open a chat with more than 200 stored messages; run `/more` until it reports that all are shown | Opens with the newest 200; each `/more` adds 200 older ones and prints "Showing N of M stored messages", visible after the redraw; at the end "All M stored messages are shown. Use /backlog to request older ones from WhatsApp." |
 | 23 | Group info | In a large group run `/info` (or `i` with a message highlighted), and type a command while it waits | Group name, JID and participant count print; other commands keep working meanwhile; a slow server gives an error after 15 s, no freeze |
-| 24 | Delete for me | In "Message yourself", send a message from WhatsCLI or the phone, then "Delete for me" on the phone while WhatsCLI is running | The message disappears from WhatsCLI and the chat preview moves back to the newest remaining message |
+| 24 | Delete for me | In "Message yourself", send a message from Cotorra or the phone, then "Delete for me" on the phone while Cotorra is running | The message disappears from Cotorra and the chat preview moves back to the newest remaining message |
 | 25 | Repeat download | `d` twice on the same named document, then `o` on it | One file in `download_path` (no `<stem>_<id>` copy); `open` reuses the saved file |
-| 26 | Part-file sweep | Quit during a large video download; then plant `.whatscli-123456.part`, `.whatscli-abc.part` and `keep.part` in `download_path` and start WhatsCLI | No `.part` left by the quit; at start only `.whatscli-123456.part` is removed, the other two stay |
+| 26 | Part-file sweep | Quit during a large video download; then plant `.whatscli-123456.part`, `.whatscli-abc.part` and `keep.part` in `download_path` and start Cotorra | No `.part` left by the quit; at start only `.whatscli-123456.part` is removed, the other two stay |
 | 27 | Command list | On the input line type `/lo`, press `Down`, then `Tab`; type `/sendi` and `Tab` | The list shows `/login` and `/logout` with descriptions; the input becomes `/logout`, then `/sendimage ` |
 | 28 | Command echo | Enter `/info` in a chat | `(<date> <time>) > /info` appears before its output |
 | 29 | Open at latest | Scroll up in a long chat with `PgUp`, then open another chat | The new chat shows its latest message at the bottom |
@@ -123,11 +123,11 @@ Run before every tagged release (ROADMAP row 15). Runs so far are recorded in Ta
 | 31 | Click near the list end | Click each of the last three visible rows of the Chats list | Each click opens that chat; the list does not move |
 | 32 | Sender names | Open a group and a one-to-one chat with messages from people shown before as long LID numbers | Each sender shows the saved contact name, else `+<phone>`; only a sender with a private number shows `~Name` or a LID |
 | 33 | Find a chat | Press `Ctrl+f`, type part of a name, press `Down` and `Enter`; then enter `/select zzzq` | The list narrows as you type and the chosen chat opens; `No chat matches "zzzq"` is printed |
-| 34 | Welcome and help | Start WhatsCLI; press `Ctrl+g` (or `F1`, or enter `/help`), scroll, press `Esc` | The pane shows "Welcome to WhatsCLI" with five keys; the top bar shows the version, online or offline, and the main keys, with no battery figure; the help window lists every command and closes on `Esc`, focus back on the input |
-| 35 | Edited message | Send a message to "Message yourself" from the phone, then edit it on the phone | WhatsCLI shows the new text followed by `(edited)` |
+| 34 | Welcome and help | Start Cotorra; press `Ctrl+g` (or `F1`, or enter `/help`), scroll, press `Esc` | The pane shows "Welcome to Cotorra" with five keys; the top bar shows the version, online or offline, and the main keys, with no battery figure; the help window lists every command and closes on `Esc`, focus back on the input |
+| 35 | Edited message | Send a message to "Message yourself" from the phone, then edit it on the phone | Cotorra shows the new text followed by `(edited)` |
 | 36 | Clipboard image (Linux) | In Message yourself, type a draft, copy a screenshot, press Ctrl+v then Esc. Paste again and press Enter. Repeat on Wayland and X11. | Esc discards the attachment. Enter sends one image to the selected chat. Both preserve the text draft. |
 | 37 | Attach a local file | In Message yourself, type a draft. Click Attach and filter for a PDF. Select it and cancel. Repeat with Ctrl+o and confirm. Try a JPEG from a subfolder. | The picker shows the filename and recipient. Cancel preserves the draft. The PDF arrives as a document and the JPEG as a photo. |
-| 38 | Delete a chat | With a test contact: open the chat, enter `/delete-chat`, press Enter (Cancel), then repeat and choose Delete. Repeat in a group before and after `/leave`, and in a chat the phone addresses by LID if you have one. Restart WhatsCLI | Cancel changes nothing. Delete removes the chat here and on the phone, and it stays gone after the restart. The group is refused until you leave it |
+| 38 | Delete a chat | With a test contact: open the chat, enter `/delete-chat`, press Enter (Cancel), then repeat and choose Delete. Repeat in a group before and after `/leave`, and in a chat the phone addresses by LID if you have one. Restart Cotorra | Cancel changes nothing. Delete removes the chat here and on the phone, and it stays gone after the restart. The group is refused until you leave it |
 
 **Table T3: Run record (copy one row per run)**
 

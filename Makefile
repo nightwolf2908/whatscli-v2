@@ -4,7 +4,7 @@ VERSION ?= $(shell git describe --tags --always 2>/dev/null || echo dev)
 LDFLAGS := -X main.VERSION=$(VERSION)
 
 build:
-	go build -ldflags "$(LDFLAGS)" -o whatscli .
+	go build -ldflags "$(LDFLAGS)" -o cotorra .
 
 clean:
 	go clean

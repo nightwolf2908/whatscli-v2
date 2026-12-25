@@ -4,7 +4,7 @@ package main
 
 import (
 	"codeberg.org/tslocum/cbind"
-	"github.com/PalWorks/whatscli/messages"
+	"github.com/nightwolf2908/cotorra/messages"
 	"github.com/rivo/tview"
 )
 

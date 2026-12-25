@@ -9,7 +9,7 @@ import (
 
 	"go.mau.fi/whatsmeow"
 
-	"github.com/PalWorks/whatscli/config"
+	"github.com/nightwolf2908/cotorra/config"
 )
 
 func cmdLogin(sm *SessionManager, client *whatsmeow.Client, cmdName string, params []string) {

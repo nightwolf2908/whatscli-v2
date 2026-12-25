@@ -1,24 +1,19 @@
-<p align="center">
-  <img src="/doc/screenshot.png?raw=true" alt="WhatsCLI Screenshot" width="700">
-</p>
-
-<h1 align="center">WhatsCLI</h1>
+<h1 align="center">Cotorra</h1>
 
 <p align="center">
   <strong>A keyboard-driven WhatsApp client for your terminal, written in Go</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/PalWorks/whatscli/actions/workflows/ci.yml"><img src="https://github.com/PalWorks/whatscli/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/PalWorks/whatscli/releases/latest"><img src="https://img.shields.io/github/v/release/PalWorks/whatscli?color=blue" alt="Latest Release"></a>
-  <a href="https://goreportcard.com/report/github.com/PalWorks/whatscli"><img src="https://goreportcard.com/badge/github.com/PalWorks/whatscli" alt="Go Report Card"></a>
+  <a href="https://github.com/nightwolf2908/cotorra/actions/workflows/ci.yml"><img src="https://github.com/nightwolf2908/cotorra/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="License: AGPL-3.0-only"></a>
 </p>
 
 <p align="center">
   Read and send WhatsApp messages from a terminal, with no browser. Connects as a linked device through <a href="https://github.com/tulir/whatsmeow">whatsmeow</a> and draws its interface with <a href="https://github.com/rivo/tview">tview</a>.
 </p>
 
-_Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
+_Last updated: 2026-12-25T15:54:24+00:00 (renamed to Cotorra)_
 
 ---
 
@@ -47,9 +42,11 @@ _Last updated: 2026-12-25T15:31:15+00:00 (delete chat)_
 
 ## Overview
 
-WhatsCLI links to your WhatsApp account the same way WhatsApp Web does (QR scan, then it reconnects on its own) and gives you chats, groups, media, search and message history in a terminal. It is for developers, administrators and keyboard users who want WhatsApp without a browser or desktop app.
+Cotorra links to your WhatsApp account the same way WhatsApp Web does (QR scan, then it reconnects on its own) and gives you chats, groups, media, search and message history in a terminal. It is for developers, administrators and keyboard users who want WhatsApp without a browser or desktop app.
 
-> **Fork notice.** This repository is an independent fork of [normen/whatscli](https://github.com/normen/whatscli). Upstream is semi-dormant (last push 2026-08-08, v1.1.6). Fixes are ported selectively, never merged wholesale.
+The name is Spanish for a small, noisy parrot; in Mexico, "cotorrear" means to chat.
+
+> **Based on WhatsCLI.** Cotorra is a modified version of [PalWorks/whatscli](https://github.com/PalWorks/whatscli) v1.6.6, itself a fork of [normen/whatscli](https://github.com/normen/whatscli). Modified by Abdiel Corona since 2026-12-19. It is not affiliated with either project or with WhatsApp.
 
 ### Caveats
 
@@ -70,7 +67,7 @@ WhatsCLI links to your WhatsApp account the same way WhatsApp Web does (QR scan,
 | Media | Download (`d`), download and open (`o`), show images in the terminal (`s`), open the first link (`u`). Media you send is stored and can be downloaded again. A repeat download reuses the file saved before; temp files left by a download cut short by quitting are removed at the next start |
 | Safety on media | Only images, video, audio, PDF and plain text are opened automatically; other types are saved and the path is printed. Sender file names are sanitised and confined to the download folder |
 | Delete for everyone | `r` or `/revoke` on your own messages; deletions from your phone, a contact or a group admin update the local copy (checked, see [Security](#security)) |
-| Delete for me | "Delete for me" done on your phone while WhatsCLI is linked removes the message here too and updates the chat preview |
+| Delete for me | "Delete for me" done on your phone while Cotorra is linked removes the message here too and updates the chat preview |
 | Delete a chat | `/delete-chat` deletes the open chat here, on your phone and on your other linked devices, after a confirmation. Leave a group before deleting its chat |
 | History | A chat opens with its newest 200 messages; `/more` shows 200 older ones from local storage; `/backlog` asks your phone for older messages of the open chat |
 | Search | `/search` over messages, `/search-contact` over contacts |
@@ -121,50 +118,14 @@ All persistence goes through `MessageDatabase`; the WhatsApp session is kept sep
 
 ## Installation
 
-### Prebuilt binaries
-
-Each release on [GitHub Releases](https://github.com/PalWorks/whatscli/releases) has:
-
-**Table I1: Release assets (names from `.github/workflows/release.yml`, checked against the v1.6.2 release)**
-
-| Platform | Asset (v1.6.2) | Contains |
-|---|---|---|
-| Linux x86_64 | `whatscli-v1.6.2-linux-amd64.tar.gz` | `whatscli` |
-| Linux arm64 | `whatscli-v1.6.2-linux-arm64.tar.gz` | `whatscli` |
-| Windows x86_64 | `whatscli-v1.6.2-windows-amd64.zip` | `whatscli.exe` |
-| Checksums | `whatscli-v1.6.2-checksums.txt` | SHA256 of the three archives |
-
-Other versions follow the same pattern with their tag. The latest release is v1.6.2; tags with a `-` (such as `v1.6.2-rc1`) are pre-releases and never marked Latest.
-
-```bash
-# with the GitHub CLI
-gh release download v1.6.2 --repo PalWorks/whatscli \
-  --pattern 'whatscli-v1.6.2-linux-amd64.tar.gz' --pattern 'whatscli-v1.6.2-checksums.txt'
-# or with curl
-curl -LO https://github.com/PalWorks/whatscli/releases/download/v1.6.2/whatscli-v1.6.2-linux-amd64.tar.gz
-curl -LO https://github.com/PalWorks/whatscli/releases/download/v1.6.2/whatscli-v1.6.2-checksums.txt
-
-sha256sum -c --ignore-missing whatscli-v1.6.2-checksums.txt
-tar -xzf whatscli-v1.6.2-linux-amd64.tar.gz      # extracts ./whatscli
-./whatscli
-```
-
-macOS, Raspberry Pi (armv5) and Homebrew are not released for now (ROADMAP row 8); macOS users build from source. The Windows build has not been run through the live-account checklist (TESTING.md Table T3).
-
-### With go install
-
-```bash
-go install github.com/PalWorks/whatscli@latest
-```
-
-Needs a C compiler (SQLite is built through CGO). `@latest` resolves to the newest release tag; the Go module proxy can take a short while to pick up a new tag (on 2026-10-31 it still returned `v1.6.1` minutes after `v1.6.2` was published). From v1.6.1 a binary built this way shows the module version it was installed at (for example `v1.6.1`) in the top bar and `/help`; release binaries and `make install` show the tag they were built from.
+There are no prebuilt Cotorra binaries yet; build it from source. macOS and Windows are not tested.
 
 ### From source
 
 ```bash
-git clone https://github.com/PalWorks/whatscli.git
-cd whatscli
-make build        # ./whatscli, version from git describe
+git clone https://github.com/nightwolf2908/cotorra.git
+cd cotorra
+make build        # ./cotorra, version from git describe
 make install      # into $(go env GOPATH)/bin, version from git describe
 make run          # go run .
 ```
@@ -174,20 +135,20 @@ make run          # go run .
 ### Optional helpers
 
 - `jp2a` or another command for inline images (`show_command`).
-- On Linux, install `wl-clipboard` for Wayland or `xclip` for X11 to paste screenshots. Open a chat, copy a PNG or JPEG image, and press `Ctrl+v` in WhatsCLI. Press `Enter` to send the image or `Esc` to discard it. Your typed text stays in the input. The shortcut follows the `pasteuser` key binding and requires the terminal to pass that key to WhatsCLI. `xsel` also supports text on X11.
+- On Linux, install `wl-clipboard` for Wayland or `xclip` for X11 to paste screenshots. Open a chat, copy a PNG or JPEG image, and press `Ctrl+v` in Cotorra. Press `Enter` to send the image or `Esc` to discard it. Your typed text stays in the input. The shortcut follows the `pasteuser` key binding and requires the terminal to pass that key to Cotorra. `xsel` also supports text on X11.
 - `xdg-utils` (`xdg-open`) for `open` and `url` on Linux.
 
 ### Debug mode
 
 ```bash
-whatscli --debug     # verbose WhatsApp protocol logging
+cotorra --debug      # verbose WhatsApp protocol logging
 ```
 
 ---
 
 ## Configuration
 
-INI file, created with defaults on first run: `~/.config/whatscli/whatscli.config` (`/help` prints the exact path).
+INI file, created with defaults on first run: `~/.config/whatscli/whatscli.config` (`/help` prints the exact path). The folder keeps the WhatsCLI name so that existing sessions and history still work.
 
 <details>
 <summary><strong>[general]</strong></summary>
@@ -271,10 +232,10 @@ INI file, created with defaults on first run: `~/.config/whatscli/whatscli.confi
 ### First login
 
 ```bash
-whatscli
+cotorra
 ```
 
-A QR code appears in the terminal. On your phone: WhatsApp, Settings, Linked Devices, Link a Device, scan. If the QR does not fit, enlarge the window or shrink the font. After the first scan WhatsCLI reconnects by itself.
+A QR code appears in the terminal. On your phone: WhatsApp, Settings, Linked Devices, Link a Device, scan. If the QR does not fit, enlarge the window or shrink the font. After the first scan Cotorra reconnects by itself.
 
 While no chat is open, the message pane shows a short welcome with the five things to know. The top bar shows the version and whether you are online on the left, and the main keys on the right: `Ctrl+g` Help, `Ctrl+f` Find chat, `/` Commands, `Ctrl+q` Quit. `Ctrl+g` opens a window listing every key and command; `F1` and `/help` do too, but some terminals (Xfce Terminal, for example) keep `F1` for their own manual.
 
@@ -283,7 +244,7 @@ While no chat is open, the message pane shows a short welcome with the five thin
 - `Tab` cycles panels; select a chat with the arrow keys and Enter; type and press Enter to send. A chat opens at its latest message; scrolling up stays where you put it until you open another chat.
 - Find a chat: press `Ctrl+f` (or type `/select `) and start typing part of a name or number. The drop-down lists up to 10 matching chats and groups, newest first; move with `Up`/`Down` and press `Enter` or `Tab` to open one. `/select <name>` followed by `Enter` opens the newest match directly.
 - Type `/` on the input line to see the commands with a short description; keep typing to narrow the list (`/lo` shows `/login` and `/logout`), move with `Up` and `Down`, pick with `Tab` or `Enter`. Every command you enter is echoed in the message pane with its time, for example `(31-10-26 21:28:40) > /logout` (a command that redraws the chat, such as `/select`, replaces the echo with the chat).
-- The Status box lists the WhatsApp Status updates (stories) of your contacts that arrived while WhatsCLI was linked, not your own status. History sync does not include them, so it stays empty until a contact posts one.
+- The Status box lists the WhatsApp Status updates (stories) of your contacts that arrived while Cotorra was linked, not your own status. History sync does not include them, so it stays empty until a contact posts one.
 - `Ctrl+w` enters message selection; `Up` and `Down` (or `k` and `j`, `g`, `G`, `Ctrl+u`, `Ctrl+d`) move the highlight. With a message highlighted press `d`, `o`, `s`, `u`, `i` or `r`.
 - `Ctrl+p` toggles mouse support (off lets the terminal select text). With the mouse on, click a chat to open it, use the wheel to scroll, and click or drag the scroll bar (a thick line on the right border of a panel whose content is longer than the panel).
 - When someone edits a message (or you edit yours on the phone), the new text replaces the old one, marked `(edited)`.
@@ -302,6 +263,15 @@ highlight an .exe, press o         ->  Saved but not opened: .exe files can run 
 ```
 
 If a different file already has the same name, the new one is saved as `name_<message-id>.ext`. Messages stored before the upgrade have no download data and report "this is not a downloadable message".
+
+### Deleting a chat
+
+Open the chat and enter `/delete-chat`. A window shows the name of the chat and asks for confirmation; **Cancel** is selected, so pressing `Enter` by accident deletes nothing. Press `Tab` and then `Enter` to delete.
+
+- The chat is deleted here, on your phone and on your other linked devices. Other people keep their copy. This cannot be undone.
+- You must be online. If WhatsApp does not accept the request, nothing is deleted here.
+- For a group, leave it first with `/leave`.
+- Files you downloaded stay on disk.
 
 ### Sending media
 
@@ -424,10 +394,11 @@ Configurable under `[keymap]`.
 ## Project Structure
 
 ```
-whatscli/
+cotorra/
 ├── main.go, app_context.go          # entry point, shared UI state
 ├── ui_layout.go, ui_handler.go      # layout, UiMessageHandler implementation
 ├── ui_keybindings.go, ui_render.go, ui_helpers.go, ui_opener.go
+├── ui_complete.go, ui_overlay.go, ui_scrollbar.go, ui_attach.go, ui_delete_chat.go, clipboard_image.go
 ├── ui_*_test.go
 ├── messages/                        # business logic (no TUI dependency)
 │   ├── session_manager.go, connection.go, event_handler.go, history_sync.go, chat_state.go
@@ -439,11 +410,10 @@ whatscli/
 │   └── *_test.go
 ├── config/                          # INI config, XDG paths
 ├── qrcode/                          # ANSI QR renderer
-├── doc/screenshot.png
 ├── docs/archive/                    # historic reviews (Feb 2026), unchanged
 ├── .github/workflows/ci.yml, release.yml; .github/dependabot.yml
 ├── .github/scripts/check-spdx.sh, previous-tag.sh, generate-aur-pkgbuilds.sh
-├── Makefile, go.mod, go.sum, LICENSE, LICENSE-COMMERCIAL.md
+├── Makefile, go.mod, go.sum, LICENSE
 └── AGENTS.md ARCHITECTURE.md CHANGELOG.md CONTRIBUTING.md
     ROADMAP.md SECURITY.md SKILLS.md TESTING.md (CLAUDE.md, GEMINI.md, .cursorrules point to AGENTS.md)
 ```
@@ -457,7 +427,7 @@ make test    # go test -race ./...
 make vet     # go vet ./...
 ```
 
-187 top-level unit tests across the packages, using in-memory SQLite, a mock UI and fakes for downloads, LID mapping and group metadata. CI checks SPDX headers, then runs vet, build and `go test -race` on Go 1.26 and 1.27. Because nothing tests against real WhatsApp, a 26-step live-account checklist gates each release. Details: [TESTING.md](TESTING.md).
+198 top-level unit tests across the packages, using in-memory SQLite, a mock UI and fakes for downloads, LID mapping and group metadata. CI checks SPDX headers, then runs vet, build and `go test -race` on Go 1.26 and 1.27. Because nothing tests against real WhatsApp, a 38-step live-account checklist gates each release. Details: [TESTING.md](TESTING.md).
 
 ---
 
@@ -479,7 +449,7 @@ Releases are built by `.github/workflows/release.yml`. `release.sh` and the Home
 ~/.config/whatscli/
 ├── whatscli.config     # settings
 ├── session.db          # WhatsApp linked-device session (whatsmeow)
-└── session_meta.db     # chats and messages (WhatsCLI)
+└── session_meta.db     # chats and messages (Cotorra)
 ```
 
 ---
@@ -492,8 +462,9 @@ Short version: incoming "delete for everyone" requests are checked before they c
 
 ## Roadmap
 
-The full backlog, with priorities and owner decisions, is in [ROADMAP.md](ROADMAP.md). Headlines:
+The full backlog, with priorities and owner decisions, is in [ROADMAP.md](ROADMAP.md). Headlines (versions up to v1.6.6 are WhatsCLI releases):
 
+- New in Cotorra: delete chats with `/delete-chat`, pick files to attach with `Ctrl+o`, paste screenshots on Linux.
 - Shipped in v1.6.0: chat paging and `/more`, non-blocking `/info`, `show` and `/url`, Delete for me, repeat downloads reuse the saved file, part-file sweep, SHA-pinned CI.
 - Shipped in v1.6.1: command drop-down on the input line, timestamped command echo, chats open at their latest message.
 - Shipped in v1.6.2: scroll bars with click and drag, a chat list that no longer jumps when clicked and keeps times visible.
@@ -530,17 +501,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for adding a command, tests and style.
 git checkout -b feature/my-change
 make test && make vet      # both must pass
 git commit -m "feat: describe the change"
-# open a pull request against PalWorks/whatscli
+# open a pull request against nightwolf2908/cotorra
 ```
 
 ---
 
 ## License
 
-WhatsCLI is dual licensed (updated 2026-10-30T19:50:43+00:00):
-
-- [GNU AGPL-3.0-only](LICENSE) for open source use.
-- A paid commercial license for use without the AGPL obligations. See [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md) or write to support@palworks.ai.
+[GNU AGPL-3.0-only](LICENSE). Cotorra contains code by PalWorks and by the contributors to normen/whatscli, who keep the copyright on their work. `qrcode/qrcode.go` is BSD-3-Clause (notice in the file). If you distribute a modified version, or let others use it over a network, you must offer them its source code.
 
 ---
 
@@ -549,5 +517,6 @@ WhatsCLI is dual licensed (updated 2026-10-30T19:50:43+00:00):
 - [whatsmeow](https://github.com/tulir/whatsmeow), the WhatsApp multi-device library.
 - [tview](https://github.com/rivo/tview) and [tcell](https://github.com/gdamore/tcell), the terminal UI.
 - [go-sqlite3](https://github.com/mattn/go-sqlite3), [beeep](https://github.com/gen2brain/beeep), [go-qrcode](https://github.com/skip2/go-qrcode), [cbind](https://codeberg.org/tslocum/cbind).
-- [normen/whatscli](https://github.com/normen/whatscli), the original project this fork started from.
+- [PalWorks/whatscli](https://github.com/PalWorks/whatscli), the version Cotorra is based on.
+- [normen/whatscli](https://github.com/normen/whatscli), the original project.
 - Similar project with more features: [nchat](https://github.com/d99kris/nchat) (WhatsApp, Telegram and more).

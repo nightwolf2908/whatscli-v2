@@ -8,8 +8,8 @@ package main
 // dragging the thumb scrolls.
 
 import (
-	"github.com/PalWorks/whatscli/config"
 	"github.com/gdamore/tcell/v2"
+	"github.com/nightwolf2908/cotorra/config"
 	"github.com/rivo/tview"
 )
 

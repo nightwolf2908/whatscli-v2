@@ -5,18 +5,18 @@ set -euo pipefail
 [ $# -eq 2 ] || { echo "Usage: $0 <tag> <outdir>" >&2; exit 1; }
 version="$1"; out="$2"
 # pkgver cannot contain '-', so v1.6.0-rc1 becomes 1.6.0_rc1; the tag and the
-# directory GitHub extracts the tarball to (whatscli-1.6.0-rc1) keep the dash.
+# directory GitHub extracts the tarball to (cotorra-1.6.0-rc1) keep the dash.
 tagver="${version#v}"; pkgver="${tagver//-/_}"
-repo="PalWorks/whatscli"
+repo="nightwolf2908/cotorra"
 url="https://github.com/${repo}/archive/${version}.tar.gz"
 tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
 curl -fsSL "$url" -o "$tmp"
 sha="$(sha256sum "$tmp" | awk '{print $1}')"
-mkdir -p "$out/whatscli"
+mkdir -p "$out/cotorra"
 
-cat > "$out/whatscli/PKGBUILD" <<PKG
-# Maintainer: PalWorks
-pkgname=whatscli
+cat > "$out/cotorra/PKGBUILD" <<PKG
+# Maintainer: nightwolf2908
+pkgname=cotorra
 pkgver=${pkgver}
 pkgrel=1
 pkgdesc='A command line interface for WhatsApp, based on go-whatsmeow and tview'
@@ -44,8 +44,8 @@ package() {
 }
 PKG
 
-cat > "$out/whatscli/.SRCINFO" <<SRC
-pkgbase = whatscli
+cat > "$out/cotorra/.SRCINFO" <<SRC
+pkgbase = cotorra
 	pkgdesc = A command line interface for WhatsApp, based on go-whatsmeow and tview
 	pkgver = ${pkgver}
 	pkgrel = 1
@@ -55,8 +55,8 @@ pkgbase = whatscli
 	makedepends = go
 	makedepends = git
 	makedepends = gcc
-	source = whatscli-${pkgver}.tar.gz::https://github.com/${repo}/archive/v${tagver}.tar.gz
+	source = cotorra-${pkgver}.tar.gz::https://github.com/${repo}/archive/v${tagver}.tar.gz
 	sha256sums = ${sha}
 
-pkgname = whatscli
+pkgname = cotorra
 SRC

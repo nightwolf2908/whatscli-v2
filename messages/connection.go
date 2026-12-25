@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/PalWorks/whatscli/config"
-	"github.com/PalWorks/whatscli/qrcode"
+	"github.com/nightwolf2908/cotorra/config"
+	"github.com/nightwolf2908/cotorra/qrcode"
 
 	"go.mau.fi/whatsmeow"
 	"go.mau.fi/whatsmeow/store/sqlstore"
